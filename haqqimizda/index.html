@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The United Crafts" />
+    <meta property="og:locale" content="az_AZ" />
+    <meta name="theme-color" content="#f3efe8" />
+    <link rel="icon" href="/unitedcrafts.az/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="/unitedcrafts.az/fonts/onest-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/unitedcrafts.az/fonts/onest-latin-ext.woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add('js')
+      // CMS invite and password-reset emails land on the home page; hand them to /admin
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
+        location.replace('/admin/' + location.hash)
+      }
+    </script>
+    <script type="module" crossorigin src="/unitedcrafts.az/assets/index-BcyhVW3Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/unitedcrafts.az/assets/index-CsKUQvKv.css">
+      <title>Haqqımızda — The United Crafts</title>
+    <meta name="description" content="The United Crafts — 2017-ci ildən Bakıda korporativ hədiyyə, qablaşdırma və əl işi atelyesi." />
+    <link rel="canonical" href="https://unitedcrafts.az/haqqimizda" />
+    <meta property="og:title" content="Haqqımızda — The United Crafts" />
+    <meta property="og:description" content="The United Crafts — 2017-ci ildən Bakıda korporativ hədiyyə, qablaşdırma və əl işi atelyesi." />
+    <meta property="og:url" content="https://unitedcrafts.az/haqqimizda" />
+    <meta property="og:image" content="https://unitedcrafts.az/uploads/azparking-open.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Netlify Forms reads this at deploy time to register the quote form;
+         the visible form is rendered by the app and posts the same fields. -->
+    <form name="teklif" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="ad" /><input name="sirket" /><input name="telefon" /><input name="email" />
+      <input name="say" /><input name="budce" /><input name="tarix" /><input name="fursat" />
+      <textarea name="qeyd"></textarea><input name="movzu" /><input type="file" name="fayl" />
+      <input name="bot-field" />
+    </form>
+
+  </body>
+</html>
