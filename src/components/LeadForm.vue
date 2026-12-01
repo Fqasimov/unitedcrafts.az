@@ -2,6 +2,7 @@
 import { computed, nextTick, reactive, ref } from 'vue'
 import { filters } from '../content/index.js'
 import { submitLead, LEAD_MODE } from '../lib/lead.js'
+import DatePicker from './DatePicker.vue'
 import { whatsappHref, onWhatsApp, mailHref } from '../lib/contact.js'
 
 const props = defineProps({
@@ -38,20 +39,6 @@ const formEl = ref(null)
 const id = (k) => `${props.idPrefix}-${k}`
 const today = new Date().toISOString().slice(0, 10)
 
-/* The native date field writes its own placeholder in the visitor's system
-   language (дд.мм.гггг, mm/dd/yyyy…). Its text is hidden and this overlay
-   speaks Azerbaijani instead; the browser's calendar still does the picking. */
-const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr']
-const dateLabel = computed(() => {
-  if (!f.tarix) return ''
-  const [y, m, d] = f.tarix.split('-').map(Number)
-  return `${d} ${MONTHS[m - 1]} ${y}`
-})
-function openPicker(e) {
-  try {
-    e.target.showPicker?.()
-  } catch {}
-}
 
 function validate() {
   for (const k of Object.keys(errors)) delete errors[k]
@@ -199,24 +186,15 @@ const sizeLabel = computed(() => (file.value ? `${(file.value.size / 1024 / 1024
 
           <div class="field">
             <label :for="id('tarix')">Təhvil tarixi</label>
-            <div class="date" :class="{ 'is-empty': !f.tarix, 'is-off': f.tarixNamelum }">
-              <input
-                :id="id('tarix')"
-                v-model="f.tarix"
-                type="date"
-                :min="today"
-                :disabled="f.tarixNamelum"
-                :aria-describedby="id('tarix-v')"
-                @click="openPicker"
-              />
-              <span :id="id('tarix-v')" class="date__face" aria-hidden="true">
-                {{ dateLabel || 'gg.aa.iiii' }}
-              </span>
-            </div>
-            <label class="check">
-              <input v-model="f.tarixNamelum" type="checkbox" />
-              <span>Hələ dəqiqləşməyib</span>
-            </label>
+            <DatePicker :id="id('tarix')" v-model="f.tarix" :min="today" :disabled="f.tarixNamelum" />
+            <button
+              type="button"
+              class="toggle"
+              :aria-pressed="f.tarixNamelum"
+              @click="f.tarixNamelum = !f.tarixNamelum"
+            >
+              Hələ dəqiqləşməyib
+            </button>
           </div>
 
           <div class="field">
@@ -387,42 +365,6 @@ select {
   padding-right: 40px;
 }
 
-.date {
-  position: relative;
-}
-/* hide the browser's own text in every engine; keep the calendar icon */
-.date input {
-  color: transparent;
-  cursor: pointer;
-}
-.date input::-webkit-datetime-edit {
-  color: transparent;
-}
-/* includes the focus highlight on the active day/month segment */
-.date input::-webkit-datetime-edit-fields-wrapper {
-  opacity: 0;
-}
-.date input::-webkit-calendar-picker-indicator {
-  opacity: 0.55;
-  cursor: pointer;
-}
-.date__face {
-  position: absolute;
-  left: 15px;
-  top: 50%;
-  translate: 0 -50%;
-  pointer-events: none;
-  font-size: 1rem;
-  color: var(--ink);
-}
-.date.is-empty .date__face {
-  color: var(--ink-3);
-  letter-spacing: 0.04em;
-}
-.date.is-off .date__face {
-  opacity: 0.45;
-}
-
 .suffix {
   position: relative;
 }
@@ -477,6 +419,37 @@ select {
 @media (hover: hover) and (pointer: fine) {
   .chip input:not(:checked) + span:hover {
     background: var(--surface-sunk);
+  }
+}
+
+.toggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  transition:
+    background-color var(--t-ui) ease,
+    color var(--t-ui) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.toggle[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+.toggle:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .toggle[aria-pressed='false']:hover {
+    background: var(--surface-sunk);
+    color: var(--ink);
   }
 }
 
