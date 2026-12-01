@@ -1,0 +1,17 @@
+{
+  "slug": "surgulu-dest",
+  "title": "İki mərtəbəli sürgülü dəst",
+  "summary": "Yuxarıda əsas hədiyyə, aşağıda çəkmə çekmecədə üç kiçik qutu.",
+  "description": "Maqnit qapaqlı xarici qutu iki mərtəbəyə bölünür. Yuxarı mərtəbədə əsas hədiyyə ölçüsünə görə kəsilmiş yuvaya oturur, alt mərtəbə çekmecə kimi çıxır və içində ayrıca qablaşdırılmış kiçik hədiyyələr olur. Qutunu açan adam iki dəfə təəccüblənir.",
+  "occasions": ["yeni-il", "yubiley", "tedbir"],
+  "products": ["destler", "qablasdirma"],
+  "cover": "/uploads/azparking-open.jpg",
+  "gallery": [
+    { "src": "/uploads/azparking-open.jpg", "alt": "Açıq sürgülü dəst: yuxarıda bürünc fiqurlar, aşağıda üç yaşıl qutu", "render": false },
+    { "src": "/uploads/azparking-closed.jpg", "alt": "Bağlı qutu, qapaqda loqo və qar dənəcikləri", "render": false }
+  ],
+  "includes": ["Maqnit qapaqlı xarici qutu", "Əsas hədiyyə üçün kəsilmiş yuva", "Çəkmə çekmecə", "3 ədəd kiçik qutu", "Təbrik kartı"],
+  "customization": ["Qutunun rəngi və materialı", "Loqo: folqa ştamp və ya qabartma", "Yuva formasının hədiyyəyə görə kəsimi", "Kiçik qutuların tərkibi"],
+  "specs": { "size": null, "min_order": null, "lead_time": null },
+  "order": 1
+}

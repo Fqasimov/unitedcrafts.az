@@ -1,0 +1,17 @@
+{
+  "slug": "ikiqanadli-qutu",
+  "title": "İkiqanadlı qutu",
+  "summary": "Mərkəzdən iki qanad kimi açılan qutu, metal tutacaqla.",
+  "description": "Qutu ortadan açılır, iki qanad eyni anda yana çəkilir. Bağlantı nöqtəsindəki metal tutacaq brendin formasını təkrarlaya bilər. Səth sakit saxlanılır: bir rəng, bir folqa, bir loqo.",
+  "occasions": ["yeni-il", "yubiley"],
+  "products": ["qablasdirma"],
+  "cover": "/uploads/azintelecom-closed.jpg",
+  "gallery": [
+    { "src": "/uploads/azintelecom-closed.jpg", "alt": "Tünd göy ikiqanadlı qutu, mərkəzdə metal kvadrat tutacaq", "render": false },
+    { "src": "/uploads/azintelecom-detail.jpg", "alt": "Metal tutacaq və gümüş folqa ilə loqo, yaxın plan", "render": false }
+  ],
+  "includes": ["İkiqanadlı xarici qutu", "Metal tutacaq", "İç oturacaq"],
+  "customization": ["Tutacağın forması və metalı", "Səth: tekstur kağız, kətan, dəri əvəzedici", "Folqa: qızıl, gümüş, qabartma", "İç oturacağın kəsimi"],
+  "specs": { "size": null, "min_order": null, "lead_time": null },
+  "order": 2
+}

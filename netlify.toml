@@ -1,0 +1,28 @@
+# Netlify covers brief §4 and §6 without running a server:
+#  - Netlify Forms stores each quote request in the site panel, emails a
+#    notification (Site settings → Forms → Notifications) and filters spam;
+#  - Netlify Identity + Git Gateway let the team sign in at /admin and edit
+#    content, which commits JSON to this repo and triggers a rebuild.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_LEAD_MODE = "netlify"
+
+# prerendered routes are served as files; anything else falls back to the app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

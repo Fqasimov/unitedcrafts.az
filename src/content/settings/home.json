@@ -1,0 +1,11 @@
+{
+  "hero_title": "Brendiniz üçün fərdi korporativ hədiyyələr",
+  "hero_text": "Hədiyyə konseptindən fərdi qablaşdırmaya və istehsala qədər.",
+  "hero_image": "/uploads/azparking-open.jpg",
+  "featured_projects": ["azparking", "azintelecom", "meqa", "kapital-bank", "atelye-taxta"],
+  "seasonal": {
+    "title": "Yeni il 2027",
+    "text": "Dekabr sifarişləri üçün konseptlər. Tiraj və tərkib brendinizə görə dəyişir.",
+    "concepts": ["surgulu-dest", "cerceve-desti", "ikiqanadli-qutu", "bayram-cantasi"]
+  }
+}

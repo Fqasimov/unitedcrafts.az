@@ -1,0 +1,17 @@
+{
+  "slug": "azparking",
+  "client": "azParking",
+  "consent": true,
+  "sector": "Mobillik",
+  "title": "Bürünc atlar, yaşıl çekmecələr",
+  "occasion": "Yeni il",
+  "purpose": "Tərəfdaşlara Yeni il hədiyyəsi: brendin yaşıl rəngini daşıyan, açılışı yaddaqalan bir dəst.",
+  "solution": "İki mərtəbəli sürgülü qutu. Yuxarıda tökmə bürünc at fiqurları kəsilmiş yuvalarda oturur, ortada qızıl folqalı təbrik kartı. Alt mərtəbə çekmecə kimi çıxır və içində brendli üç kiçik qutu var. Qapaqda qar dənəcikləri tonda çap olunub ki, loqo ön planda qalsın.",
+  "cover": "/uploads/azparking-open.jpg",
+  "gallery": [
+    { "src": "/uploads/azparking-open.jpg", "alt": "Açıq dəst: bürünc atlar və çekmecədə üç yaşıl qutu", "size": "wide" },
+    { "src": "/uploads/azparking-closed.jpg", "alt": "Bağlı qutu, qapaqda loqo və tonda qar naxışı", "size": "wide" }
+  ],
+  "related_concept": "surgulu-dest",
+  "order": 1
+}

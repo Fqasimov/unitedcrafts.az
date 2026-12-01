@@ -1,0 +1,17 @@
+{
+  "slug": "azintelecom",
+  "client": "AzInTelecom",
+  "consent": true,
+  "sector": "Telekommunikasiya",
+  "title": "Kvadrat tutacaqlı qutu",
+  "occasion": "Yeni il",
+  "purpose": "Korporativ müştərilər üçün Yeni il qutusu, brendin sakit və texnoloji xarakterinə uyğun.",
+  "solution": "Mərkəzdən açılan ikiqanadlı qutu. Qanadları birləşdirən metal kvadrat brendin loqosundakı formanı təkrarlayır. Tünd göy tekstur kağız üzərində yalnız gümüş folqa: sol qanadda yolka bəzəkləri, sağda loqo.",
+  "cover": "/uploads/azintelecom-closed.jpg",
+  "gallery": [
+    { "src": "/uploads/azintelecom-closed.jpg", "alt": "Mərmər postament üzərində tünd göy ikiqanadlı qutu", "size": "tall" },
+    { "src": "/uploads/azintelecom-detail.jpg", "alt": "Metal kvadrat tutacaq və gümüş folqa loqo, yaxın plan", "size": "tall" }
+  ],
+  "related_concept": "ikiqanadli-qutu",
+  "order": 2
+}

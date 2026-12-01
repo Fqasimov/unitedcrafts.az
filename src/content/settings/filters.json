@@ -1,0 +1,16 @@
+{
+  "occasions": [
+    { "id": "yeni-il", "label": "Yeni il" },
+    { "id": "novruz", "label": "Novruz" },
+    { "id": "8-mart", "label": "8 Mart" },
+    { "id": "yubiley", "label": "Yubiley" },
+    { "id": "tedbir", "label": "Tədbir" },
+    { "id": "emekdaslar", "label": "Əməkdaşlar üçün" }
+  ],
+  "products": [
+    { "id": "destler", "label": "Hədiyyə dəstləri" },
+    { "id": "qablasdirma", "label": "Fərdi qablaşdırma" },
+    { "id": "masaustu", "label": "Masaüstü hədiyyələr" },
+    { "id": "milli", "label": "Milli üslubda" }
+  ]
+}

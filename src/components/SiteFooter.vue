@@ -1,75 +1,56 @@
 <script setup>
 import LogoMark from './LogoMark.vue'
-import { contact, socials, services } from '../data/site.js'
-import { openBrief, openCatalogue } from '../stores/ui.js'
-
-const nav = [
-  { label: 'Studiya', href: '#studio' },
-  { label: 'İşlər', href: '#works' },
-  { label: 'Proses', href: '#process' },
-  { label: 'Partnyorlar', href: '#partners' }
-]
+import { site } from '../content/index.js'
+import { whatsappHref, onWhatsApp, telHref, mailHref } from '../lib/contact.js'
 
 const year = new Date().getFullYear()
+const pages = [
+  { to: '/kataloq', label: 'Hədiyyə kataloqu' },
+  { to: '/layiheler', label: 'Layihələr' },
+  { to: '/ferdilesdirme', label: 'Fərdiləşdirmə' },
+  { to: '/haqqimizda', label: 'Haqqımızda' },
+  { to: '/elaqe', label: 'Əlaqə və təklif al' }
+]
 </script>
 
 <template>
   <footer class="ftr">
     <div class="shell">
-      <div class="ftr__grid">
+      <div class="ftr__top">
         <div class="ftr__brand">
-          <LogoMark :size="46" ring />
-          <p class="ftr__word">the united crafts</p>
-          <p class="ftr__blurb">
-            Bakıda kiçik bir atelye. 2017-ci ildən korporativ hədiyyə dəstləri,
-            qablaşdırma və əl işi taxta məmulatlar hazırlayırıq.
+          <LogoMark :size="40" ring />
+          <p class="ftr__pitch">
+            Korporativ hədiyyə konseptləri, fərdi qablaşdırma və istehsal — Bakıda bir atelyedə.
           </p>
-          <button class="btn" @click="openBrief">
-            <span class="btn__dot"></span><span>Brief göndər</span>
-          </button>
+          <RouterLink to="/elaqe" class="btn btn--light">
+            Təklif al
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" /></svg>
+          </RouterLink>
         </div>
 
-        <nav class="ftr__col" aria-label="Səhifə">
-          <h3>Səhifə</h3>
-          <ul>
-            <li v-for="l in nav" :key="l.href"><a :href="l.href">{{ l.label }}</a></li>
-            <li><button @click="openCatalogue">Tam kataloq</button></li>
-          </ul>
+        <nav class="ftr__col" aria-label="Səhifələr">
+          <h2>Səhifələr</h2>
+          <RouterLink v-for="p in pages" :key="p.to" :to="p.to">{{ p.label }}</RouterLink>
         </nav>
 
         <div class="ftr__col">
-          <h3>Xidmətlər</h3>
-          <ul>
-            <li v-for="s in services" :key="s"><span>{{ s }}</span></li>
-          </ul>
+          <h2>Əlaqə</h2>
+          <a :href="telHref()" class="t-num">{{ site.phone }}</a>
+          <a :href="mailHref()">{{ site.email }}</a>
+          <a :href="whatsappHref()" target="_blank" rel="noopener" @click="onWhatsApp('footer')()">WhatsApp</a>
+          <span>{{ site.address }}</span>
+          <span class="t-num">{{ site.hours }}</span>
         </div>
 
         <div class="ftr__col">
-          <h3>Sosial</h3>
-          <ul>
-            <li v-for="s in socials" :key="s.id">
-              <a :href="s.href" target="_blank" rel="noopener">
-                {{ s.label }} <em>{{ s.handle }}</em>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="ftr__col ftr__col--contact">
-          <h3>Əlaqə</h3>
-          <ul>
-            <li><a :href="`mailto:${contact.email}`">{{ contact.email }}</a></li>
-            <li><a :href="`tel:${contact.phoneHref}`">{{ contact.phone }}</a></li>
-            <li><span>{{ contact.address }}</span></li>
-            <li><span>{{ contact.hours }}</span></li>
-          </ul>
+          <h2>Sosial şəbəkələr</h2>
+          <a v-for="s in site.socials" :key="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
         </div>
       </div>
 
       <div class="ftr__base">
-        <span>© {{ year }} The United Crafts · ESTD. 2017</span>
-        <span class="ftr__mid">Bütün hüquqlar qorunur</span>
-        <a href="#top">Yuxarı ↑</a>
+        <span>© {{ year }} The United Crafts. 2017-ci ildən.</span>
+        <RouterLink to="/mexfilik">Məxfilik siyasəti</RouterLink>
       </div>
     </div>
   </footer>
@@ -77,105 +58,76 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .ftr {
-  background: var(--forest-ink);
-  color: var(--bone);
-  padding-top: clamp(56px, 7vw, 92px);
+  background: var(--deep);
+  color: var(--paper);
+  padding-top: var(--s9);
 }
-
-.ftr__grid {
+.ftr__top {
   display: grid;
-  grid-template-columns: 1.6fr repeat(4, 1fr);
-  gap: clamp(28px, 4vw, 54px);
-  padding-bottom: clamp(44px, 6vw, 72px);
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--s7) var(--s6);
+  padding-bottom: var(--s8);
 }
-
 .ftr__brand {
-  max-width: 34ch;
-}
-.ftr__word {
-  font-family: var(--display);
-  font-size: 22px;
-  letter-spacing: 0.12em;
-  margin: 18px 0 14px;
-}
-.ftr__blurb {
-  margin: 0 0 26px;
-  font-size: 14px;
-  line-height: 1.75;
-  opacity: 0.55;
-}
-
-.ftr__col h3 {
-  font-family: var(--body);
-  font-size: 10.5px;
-  font-weight: 400;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  opacity: 0.4;
-  margin: 0 0 18px;
-}
-.ftr__col ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
-  gap: 11px;
+  justify-items: start;
+  gap: var(--s5);
+  color: var(--green-ink);
+}
+.ftr__pitch {
+  max-width: 32ch;
+  color: var(--deep-2);
+}
+.ftr__col {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  font-size: 0.9375rem;
+}
+.ftr__col h2 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--deep-2);
+  margin-bottom: 6px;
 }
 .ftr__col a,
-.ftr__col span,
-.ftr__col button {
-  display: block;
-  padding: 0;
-  font-size: 14px;
-  line-height: inherit;
-  opacity: 0.72;
-  transition: opacity var(--t-fast) ease;
-  text-align: left;
+.ftr__col span {
+  justify-self: start;
+  color: var(--paper);
 }
-.ftr__col a:hover,
-.ftr__col button:hover {
-  opacity: 1;
+.ftr__col span {
+  color: var(--deep-2);
 }
-.ftr__col em {
-  display: block;
-  font-style: normal;
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  opacity: 0.45;
-  margin-top: 2px;
+.ftr__col a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--t-ui) ease;
 }
-
+@media (hover: hover) and (pointer: fine) {
+  .ftr__col a:hover {
+    text-decoration-color: currentColor;
+  }
+}
 .ftr__base {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--s4);
   flex-wrap: wrap;
-  padding: 22px 0;
-  border-top: 1px solid rgba(242, 237, 227, 0.12);
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.45;
+  padding: var(--s5) 0;
+  border-top: 1px solid rgb(243 239 232 / 0.14);
+  font-size: 0.875rem;
+  color: var(--deep-2);
 }
-.ftr__base a:hover {
-  opacity: 1;
+.ftr__base a {
+  color: var(--deep-2);
 }
-
-@media (max-width: 1080px) {
-  .ftr__grid {
-    grid-template-columns: 1fr 1fr 1fr;
+@media (max-width: 960px) {
+  .ftr__top {
+    grid-template-columns: 1fr 1fr;
   }
   .ftr__brand {
     grid-column: 1 / -1;
-    max-width: 46ch;
-  }
-}
-@media (max-width: 640px) {
-  .ftr__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .ftr__mid {
-    display: none;
   }
 }
 </style>

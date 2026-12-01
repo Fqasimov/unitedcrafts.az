@@ -1,0 +1,37 @@
+{
+  "home": {
+    "path": "/",
+    "title": "",
+    "description": "Brendiniz üçün fərdi korporativ hədiyyələr: hədiyyə konseptindən fərdi qablaşdırmaya və istehsala qədər. Bakı."
+  },
+  "catalogue": {
+    "path": "/kataloq",
+    "title": "Hədiyyə kataloqu",
+    "description": "Yeni il, Novruz, 8 Mart, yubiley və tədbirlər üçün korporativ hədiyyə konseptləri. Fürsət və məhsul növünə görə seçin."
+  },
+  "projects": {
+    "path": "/layiheler",
+    "title": "Layihələr",
+    "description": "Real müştəri layihələri: məqsəd, hazırlanan həll və yekun məhsulun fotoları."
+  },
+  "customization": {
+    "path": "/ferdilesdirme",
+    "title": "Fərdiləşdirmə",
+    "description": "Qutu konstruksiyası, material, loqo tətbiqi və təbrik kartı — hədiyyəni brendinizə necə uyğunlaşdırırıq."
+  },
+  "about": {
+    "path": "/haqqimizda",
+    "title": "Haqqımızda",
+    "description": "The United Crafts — 2017-ci ildən Bakıda korporativ hədiyyə, qablaşdırma və əl işi atelyesi."
+  },
+  "contact": {
+    "path": "/elaqe",
+    "title": "Əlaqə və təklif al",
+    "description": "Təklif sorğusu göndərin və ya WhatsApp, telefon, e-poçtla yazın."
+  },
+  "privacy": {
+    "path": "/mexfilik",
+    "title": "Məxfilik siyasəti",
+    "description": "Təklif formasında göndərdiyiniz məlumatlardan necə istifadə edirik."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Bakıda bir atelye, 2017-ci ildən",
+  "intro": "The United Crafts şirkətlər üçün brendə uyğun korporativ hədiyyə konseptləri, fərdi məhsullar və qablaşdırma hazırlayır. Konsepti, qutunun konstruksiyasını, hədiyyənin özünü və yığımı bir yerdə edirik — ona görə hər detal bir-birinə uyğun gəlir.",
+  "audience": [
+    "Satınalma komandaları",
+    "Marketinq və brend komandaları",
+    "HR və daxili kommunikasiya",
+    "Korporativ kommunikasiya",
+    "Tədbir və reklam agentlikləri"
+  ],
+  "team": [
+    { "role": "Konsept və dizayn", "text": "Hədiyyənin ideyası, qutunun qrafikası və təbrik kartı.", "name": "", "photo": "" },
+    { "role": "Konstruksiya", "text": "Kəsim sxemi, yuvalar, açılış mexanizmi və nümunə.", "name": "", "photo": "" },
+    { "role": "İstehsal və əl işi", "text": "Çap, folqa, frez, əl boyası.", "name": "", "photo": "" },
+    { "role": "Yığım və təhvil", "text": "Hər qutunun yoxlanması, paylanma siyahısı, təhvil.", "name": "", "photo": "" }
+  ]
+}

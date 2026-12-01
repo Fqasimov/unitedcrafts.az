@@ -1,0 +1,16 @@
+{
+  "slug": "kapital-bank",
+  "client": "Kapital Bank",
+  "consent": true,
+  "sector": "Bank",
+  "title": "Gülüşlü çantalar",
+  "occasion": "Yeni il",
+  "purpose": "Böyük tirajlı hədiyyə: qısa müddətdə yığılıb paylanmalı, brendin tanınan gülüşünü daşımalı.",
+  "solution": "Kanat tutacaqlı qırmızı çanta, içində ev formalı pəncərəli qutu və brend personajlı stiker vərəqi. Bütün elementlər eyni gülüş xətti üzərində qurulub, yığım atelyedə axın üsulu ilə aparılıb.",
+  "cover": "/uploads/kapital-bags.jpg",
+  "gallery": [
+    { "src": "/uploads/kapital-bags.jpg", "alt": "Atelyedə yığım: qırmızı çantalar, ev formalı qutu və stikerlər", "size": "tall" }
+  ],
+  "related_concept": "bayram-cantasi",
+  "order": 4
+}

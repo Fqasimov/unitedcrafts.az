@@ -1,0 +1,411 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   Tokens
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* paper and ink; the brand green is the only accent and marks action */
+  --paper: #f3efe8;
+  --surface: #faf8f4;
+  --surface-sunk: #e8e3d9;
+  --ink: #151b17;
+  --ink-2: #545b56; /* 6.0:1 on paper */
+  --ink-3: #6d736e; /* 4.6:1 on paper — meta only */
+  --rule: rgb(21 27 23 / 0.13);
+  --rule-strong: rgb(21 27 23 / 0.28);
+  --green: #2f4a3c;
+  --green-ink: #e9efe9;
+  --deep: #1c2a22;
+  --deep-2: #a9b6ad; /* secondary text on --deep, 7.2:1 */
+  --error: #9b2c2c;
+
+  --font: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* 4-based spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 136px;
+
+  --shell: 1360px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(72px, 9vw, 136px);
+
+  /* motion — emilkowalski/skills values */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 160ms;
+  --t-ui: 200ms;
+  --t-overlay: 320ms;
+  --t-enter: 560ms;
+
+  color-scheme: light;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Reset and base
+   ────────────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+  font-feature-settings: 'ss01';
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--green-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Type roles
+   ────────────────────────────────────────────────────────────────────────── */
+.t-display {
+  font-size: clamp(2.5rem, 4.6vw + 0.6rem, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+.t-h2 {
+  font-size: clamp(1.875rem, 2.4vw + 0.8rem, 3.125rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.t-h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.t-lead {
+  font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.t-body {
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+.t-meta {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Layout
+   ────────────────────────────────────────────────────────────────────────── */
+.shell {
+  width: min(100% - var(--gutter) * 2, var(--shell));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+/* Swiss editorial split: a margin label at the left, content at the right.
+   The label is a running head, not a kicker stacked over the title. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s5);
+}
+.split__label {
+  grid-column: 1 / 4;
+  padding-top: 0.55em;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+.split__body {
+  grid-column: 4 / -1;
+}
+@media (max-width: 900px) {
+  .split__label,
+  .split__body {
+    grid-column: 1 / -1;
+  }
+  .split__label {
+    padding: 0 0 var(--s3);
+  }
+}
+
+.rule-top {
+  border-top: 1px solid var(--rule);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Controls
+   ────────────────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background-color var(--t-ui) ease,
+    transform var(--t-press) var(--ease-out);
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform var(--t-ui) var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+}
+.btn--light {
+  background: var(--paper);
+  color: var(--ink);
+}
+.btn--wa {
+  background: #1f6f4a;
+  color: #fff;
+}
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: var(--green);
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn--ghost:hover {
+    background: var(--surface-sunk);
+  }
+  .btn--light:hover {
+    background: #fff;
+  }
+  .btn--wa:hover {
+    background: #185c3d;
+  }
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--rule-strong);
+  transition: text-decoration-color var(--t-ui) ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* catalogue spec rows: label, dotted leader, value */
+.specs {
+  margin: 0;
+  display: grid;
+}
+.specs > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: 10px 0;
+}
+.specs dt {
+  flex-shrink: 0;
+  color: var(--ink-2);
+}
+.specs > div::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  min-width: 24px;
+  border-bottom: 1px dotted var(--rule-strong);
+  transform: translateY(-0.3em);
+}
+.specs dd {
+  order: 2;
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.specs dd.is-pending {
+  color: var(--ink-3);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Entrance: rise a few pixels out of a short blur, once. Content stays
+   visible if scripts never run — the hidden state needs .js on <html>.
+   ────────────────────────────────────────────────────────────────────────── */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(4px);
+  transition:
+    opacity var(--t-enter) var(--ease-out),
+    transform var(--t-enter) var(--ease-out),
+    filter var(--t-enter) var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Page transitions (View Transitions API). Movement on screen eases
+   in-out; the root crossfade is short so navigation never feels slow.
+   ────────────────────────────────────────────────────────────────────────── */
+::view-transition-group(*) {
+  animation-duration: 440ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(root) {
+  animation: 180ms ease both vt-out;
+}
+::view-transition-new(root) {
+  animation: 260ms var(--ease-out) 60ms both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* reduced motion: fewer and gentler, not none — keep fades, drop travel */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    transform: none;
+    filter: none;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0ms;
+  }
+  ::view-transition-new(root) {
+    animation-name: vt-fade;
+  }
+  .btn:active {
+    transform: none;
+  }
+  @keyframes vt-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

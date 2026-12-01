@@ -1,222 +1,245 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import LogoMark from './LogoMark.vue'
-import { openBrief } from '../stores/ui.js'
+import { site } from '../content/index.js'
+import { whatsappHref, onWhatsApp, telHref } from '../lib/contact.js'
 
-const links = [
-  { label: 'Studiya', href: '#studio' },
-  { label: 'İşlər', href: '#works' },
-  { label: 'Proses', href: '#process' },
-  { label: 'Partnyorlar', href: '#partners' }
+const nav = [
+  { to: '/kataloq', label: 'Kataloq' },
+  { to: '/layiheler', label: 'Layihələr' },
+  { to: '/ferdilesdirme', label: 'Fərdiləşdirmə' },
+  { to: '/haqqimizda', label: 'Haqqımızda' },
+  { to: '/elaqe', label: 'Əlaqə' }
 ]
 
-const tucked = ref(false)
-const solid = ref(false)
+const route = useRoute()
 const open = ref(false)
-let last = 0
+const scrolled = ref(false)
 
-function onScroll() {
-  const y = window.scrollY
-  tucked.value = y > 120 && y > last
-  solid.value = y > window.innerHeight * 0.75
-  last = y
-}
+const onScroll = () => (scrolled.value = window.scrollY > 8)
+const onKey = (e) => e.key === 'Escape' && (open.value = false)
 
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKey)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKey)
+})
 
-function go(href) {
-  open.value = false
-  document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-}
+watch(() => route.fullPath, () => (open.value = false))
+watch(open, (v) => document.body.classList.toggle('is-locked', v))
 
-function brief() {
-  open.value = false
-  openBrief()
-}
+const isActive = (to) => route.path === to || route.path.startsWith(to + '/')
 </script>
 
 <template>
-  <header
-    class="hdr"
-    :class="{ 'hdr--tucked': tucked, 'hdr--open': open, 'hdr--solid': solid }"
-  >
-    <div class="hdr__in shell">
-      <a class="hdr__brand" href="#top" @click.prevent="go('#top')">
-        <LogoMark :size="34" />
+  <header class="hdr" :class="{ 'is-scrolled': scrolled, 'is-open': open }">
+    <div class="hdr__bar shell">
+      <RouterLink to="/" class="hdr__brand" aria-label="The United Crafts — ana səhifə">
+        <LogoMark :size="30" />
         <span>the united crafts</span>
-      </a>
+      </RouterLink>
 
-      <nav class="hdr__nav">
-        <a v-for="l in links" :key="l.href" :href="l.href" @click.prevent="go(l.href)">
-          <span>{{ l.label }}</span>
-        </a>
+      <nav class="hdr__nav" aria-label="Əsas menyu">
+        <RouterLink
+          v-for="l in nav"
+          :key="l.to"
+          :to="l.to"
+          :class="{ 'is-active': isActive(l.to) }"
+          :aria-current="isActive(l.to) ? 'page' : undefined"
+        >
+          {{ l.label }}
+        </RouterLink>
       </nav>
 
-      <button class="btn hdr__cta" @click="brief">
-        <span class="btn__dot"></span><span>Brief göndər</span>
-      </button>
+      <RouterLink to="/elaqe" class="btn hdr__cta">Təklif al</RouterLink>
 
       <button
-        class="hdr__burger"
+        class="hdr__menu"
         :aria-expanded="open"
-        aria-label="Menyu"
+        aria-controls="mobile-menu"
         @click="open = !open"
       >
-        <i></i><i></i>
+        <span>{{ open ? 'Bağla' : 'Menyu' }}</span>
       </button>
     </div>
 
-    <div class="hdr__sheet">
-      <a v-for="l in links" :key="l.href" :href="l.href" @click.prevent="go(l.href)">{{
-        l.label
-      }}</a>
-      <button @click="brief">Brief göndər</button>
+    <div id="mobile-menu" class="sheet" :inert="!open">
+      <nav class="sheet__nav shell" aria-label="Mobil menyu">
+        <RouterLink
+          v-for="(l, i) in nav"
+          :key="l.to"
+          :to="l.to"
+          :style="{ '--i': i }"
+          :aria-current="isActive(l.to) ? 'page' : undefined"
+        >
+          {{ l.label }}
+        </RouterLink>
+      </nav>
+      <div class="sheet__foot shell">
+        <RouterLink to="/elaqe" class="btn">Təklif al</RouterLink>
+        <a class="btn btn--ghost" :href="whatsappHref()" target="_blank" rel="noopener" @click="onWhatsApp('menu')()">WhatsApp</a>
+        <a class="t-meta" :href="telHref()">{{ site.phone }}</a>
+      </div>
     </div>
   </header>
 </template>
 
 <style scoped>
 .hdr {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
-  z-index: 90;
-  color: var(--bone);
-  transition:
-    transform var(--t-slow) var(--ease-out),
-    background-color var(--t-slow) ease;
+  z-index: 100;
+  background: var(--paper);
+  transition: box-shadow var(--t-ui) ease;
 }
-.hdr--tucked {
-  transform: translateY(-104%);
+.hdr.is-scrolled {
+  box-shadow: 0 1px 0 var(--rule);
 }
-.hdr--open {
-  transform: none;
-}
-.hdr--solid {
-  background: rgba(22, 32, 26, 0.92);
-  backdrop-filter: blur(10px);
-}
-
-.hdr__in {
+.hdr__bar {
   display: flex;
   align-items: center;
-  gap: 32px;
-  padding: 26px 0;
-  transition: padding var(--t-slow) var(--ease-out);
+  gap: var(--s6);
+  height: 72px;
 }
-.hdr--solid .hdr__in {
-  padding: 16px 0;
-}
-
 .hdr__brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-family: var(--display);
-  font-size: 17px;
-  letter-spacing: 0.13em;
+  gap: 10px;
+  color: var(--green);
   margin-right: auto;
+}
+.hdr__brand span {
+  color: var(--ink);
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
 }
 
 .hdr__nav {
   display: flex;
-  gap: 34px;
-  font-size: 12.5px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  gap: var(--s1);
 }
-.hdr__nav a span {
+.hdr__nav a {
   position: relative;
-  display: inline-block;
-  padding-bottom: 3px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  transition:
+    color var(--t-ui) ease,
+    background-color var(--t-ui) ease;
 }
-.hdr__nav a span::after {
+.hdr__nav a.is-active {
+  color: var(--ink);
+}
+.hdr__nav a.is-active::after {
   content: '';
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--t-mid) var(--ease-out);
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 1.5px;
+  background: var(--green);
 }
-.hdr__nav a:hover span::after {
-  transform: scaleX(1);
-  transform-origin: left;
+@media (hover: hover) and (pointer: fine) {
+  .hdr__nav a:hover {
+    color: var(--ink);
+    background: var(--surface-sunk);
+  }
 }
-
 .hdr__cta {
-  padding: 11px 22px;
-  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 18px;
 }
 
-.hdr__burger {
+.hdr__menu {
   display: none;
-  width: 34px;
-  height: 20px;
-  position: relative;
-}
-.hdr__burger i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: currentColor;
-  transition: transform var(--t-mid) var(--ease-out);
-}
-.hdr__burger i:first-child {
-  top: 6px;
-}
-.hdr__burger i:last-child {
-  top: 13px;
-}
-.hdr--open .hdr__burger i:first-child {
-  transform: translateY(3.5px) rotate(45deg);
-}
-.hdr--open .hdr__burger i:last-child {
-  transform: translateY(-3.5px) rotate(-45deg);
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--rule-strong);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.hdr__sheet {
+/* mobile sheet: slides down under the bar with the drawer curve */
+.sheet {
+  position: fixed;
+  inset: 72px 0 0;
   display: none;
   flex-direction: column;
-  gap: 4px;
-  background: var(--forest-deep);
-  padding: 8px var(--gutter) 34px;
-  font-family: var(--display);
-  font-size: 30px;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: var(--s6) 0 var(--s7);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity var(--t-overlay) var(--ease-drawer),
+    transform var(--t-overlay) var(--ease-drawer),
+    visibility 0s linear var(--t-overlay);
+}
+.is-open .sheet {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0s;
+}
+.sheet__nav {
+  display: grid;
+}
+.sheet__nav a {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--t-overlay) var(--ease-out),
+    transform var(--t-overlay) var(--ease-out);
+}
+.is-open .sheet__nav a {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(60ms + var(--i) * 35ms);
+}
+.sheet__nav a[aria-current='page'] {
+  color: var(--green);
+}
+.sheet__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3) var(--s4);
 }
 
-@media (max-width: 900px) {
-  .hdr {
-    background: transparent;
-  }
-  .hdr--open {
-    background: var(--forest-deep);
-  }
+@media (max-width: 960px) {
   .hdr__nav,
   .hdr__cta {
     display: none;
   }
-  .hdr__burger {
-    display: block;
+  .hdr__menu {
+    display: inline-flex;
+    align-items: center;
   }
-  .hdr__sheet {
+  .sheet {
     display: flex;
-    max-height: 0;
-    overflow: hidden;
-    padding-block: 0;
-    transition:
-      max-height var(--t-slow) var(--ease-out),
-      padding var(--t-slow) var(--ease-out);
   }
-  .hdr--open .hdr__sheet {
-    max-height: 60vh;
-    padding-block: 8px 34px;
+  .is-open {
+    box-shadow: 0 1px 0 var(--rule);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet,
+  .sheet__nav a {
+    transform: none !important;
   }
 }
 </style>

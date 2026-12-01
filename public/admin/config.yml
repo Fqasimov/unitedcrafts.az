@@ -1,0 +1,184 @@
+# Decap CMS — the team edits the site at /admin without a developer.
+# Every save commits JSON to the repository; the host rebuilds the site.
+backend:
+  name: git-gateway
+  branch: main
+
+locale: en
+media_folder: public/uploads
+public_folder: /uploads
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: concepts
+    label: Kataloq konseptləri
+    label_singular: Konsept
+    folder: src/content/concepts
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.slug}}'
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    fields:
+      - { name: slug, label: 'URL adı (latın hərfləri, tire ilə)', widget: string, pattern: ['^[a-z0-9-]+$', 'Yalnız kiçik latın hərfi, rəqəm və tire'] }
+      - { name: title, label: Ad, widget: string }
+      - { name: summary, label: 'Qısa təsvir (kartda və SEO-da)', widget: text }
+      - { name: description, label: Ətraflı təsvir, widget: text }
+      - name: occasions
+        label: Fürsətlər
+        widget: relation
+        collection: settings
+        file: filters
+        search_fields: ['occasions.*.label']
+        display_fields: ['occasions.*.label']
+        value_field: 'occasions.*.id'
+        multiple: true
+      - name: products
+        label: Məhsul növü
+        widget: relation
+        collection: settings
+        file: filters
+        search_fields: ['products.*.label']
+        display_fields: ['products.*.label']
+        value_field: 'products.*.id'
+        multiple: true
+      - { name: cover, label: 'Əsas şəkil (kartda 4:5 kəsilir)', widget: image }
+      - name: gallery
+        label: Qalereya
+        widget: list
+        fields:
+          - { name: src, label: Şəkil, widget: image }
+          - { name: alt, label: 'Alternativ mətn (şəkildə nə var)', widget: string }
+          - { name: render, label: 'Render — "Konsept vizualı" kimi işarələ', widget: boolean, default: false }
+      - { name: includes, label: Tərkibə daxildir, widget: list }
+      - { name: customization, label: Fərdiləşdirmə seçimləri, widget: list }
+      - name: specs
+        label: 'Göstəricilər (boş qalsa "Təsdiqləndikdə dəqiqləşir" yazılır)'
+        widget: object
+        fields:
+          - { name: size, label: Qutu ölçüsü, widget: string, required: false }
+          - { name: min_order, label: Minimum sifariş, widget: string, required: false }
+          - { name: lead_time, label: Hazırlanma müddəti, widget: string, required: false }
+      - { name: order, label: Sıra, widget: number, value_type: int, default: 10 }
+
+  - name: projects
+    label: Layihələr
+    label_singular: Layihə
+    folder: src/content/projects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{fields.slug}}'
+    summary: '{{client}} — {{title}}'
+    sortable_fields: [order, client]
+    fields:
+      - { name: slug, label: 'URL adı', widget: string, pattern: ['^[a-z0-9-]+$', 'Yalnız kiçik latın hərfi, rəqəm və tire'] }
+      - { name: client, label: Müştəri brendi, widget: string }
+      - { name: consent, label: 'Müştəri adının yayımına razılıq var', widget: boolean, default: false, hint: 'Razılıq yoxdursa, ad əvəzinə sahə göstərilir.' }
+      - { name: sector, label: 'Sahə (məs. Bank)', widget: string }
+      - { name: title, label: Layihənin adı, widget: string }
+      - { name: occasion, label: Fürsət, widget: string }
+      - { name: purpose, label: Sifarişin məqsədi, widget: text }
+      - { name: solution, label: Hazırlanan həll, widget: text }
+      - { name: cover, label: Əsas şəkil, widget: image }
+      - name: gallery
+        label: Foto qalereya
+        widget: list
+        fields:
+          - { name: src, label: Şəkil, widget: image }
+          - { name: alt, label: Alternativ mətn, widget: string }
+          - { name: size, label: Ölçü, widget: select, options: [{ label: 'Geniş — ümumi plan', value: wide }, { label: 'Hündür — yaxın detal', value: tall }], default: tall }
+      - { name: related_concept, label: Əlaqəli konsept, widget: relation, collection: concepts, search_fields: [title], value_field: slug, display_fields: [title], required: false }
+      - { name: order, label: Sıra, widget: number, value_type: int, default: 10 }
+
+  - name: settings
+    label: Parametrlər
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Ana səhifə
+        file: src/content/settings/home.json
+        fields:
+          - { name: hero_title, label: Başlıq, widget: string }
+          - { name: hero_text, label: Alt mətn, widget: string }
+          - { name: hero_image, label: Əsas şəkil, widget: image }
+          - { name: featured_projects, label: 'Seçilmiş layihələr (yarımdairədə, 5 ədəd)', widget: relation, collection: projects, search_fields: [client, title], value_field: slug, display_fields: [client], multiple: true, min: 3, max: 5 }
+          - name: seasonal
+            label: Mövsümi kolleksiya
+            widget: object
+            fields:
+              - { name: title, label: Başlıq, widget: string }
+              - { name: text, label: Mətn, widget: text }
+              - { name: concepts, label: Konseptlər, widget: relation, collection: concepts, search_fields: [title], value_field: slug, display_fields: [title], multiple: true, max: 8 }
+
+      - name: filters
+        label: Kataloq filtrləri
+        file: src/content/settings/filters.json
+        fields:
+          - name: occasions
+            label: Fürsətlər
+            widget: list
+            fields:
+              - { name: id, label: 'ID (URL-də)', widget: string }
+              - { name: label, label: Ad, widget: string }
+          - name: products
+            label: Məhsul növləri
+            widget: list
+            fields:
+              - { name: id, label: 'ID (URL-də)', widget: string }
+              - { name: label, label: Ad, widget: string }
+
+      - name: seo
+        label: SEO — əsas səhifələr
+        file: src/content/settings/seo.json
+        fields:
+          - { name: home, label: Ana səhifə, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string, required: false }, { name: description, label: Təsvir, widget: text }] }
+          - { name: catalogue, label: Kataloq, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+          - { name: projects, label: Layihələr, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+          - { name: customization, label: Fərdiləşdirmə, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+          - { name: about, label: Haqqımızda, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+          - { name: contact, label: Əlaqə, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+          - { name: privacy, label: Məxfilik, widget: object, fields: [{ name: path, widget: hidden }, { name: title, label: Başlıq, widget: string }, { name: description, label: Təsvir, widget: text }] }
+
+      - name: about
+        label: Haqqımızda
+        file: src/content/settings/about.json
+        fields:
+          - { name: title, label: Başlıq, widget: string }
+          - { name: intro, label: Giriş mətni, widget: text }
+          - { name: audience, label: Kimlərlə işləyirik, widget: list }
+          - name: team
+            label: Komanda
+            widget: list
+            fields:
+              - { name: role, label: Vəzifə, widget: string }
+              - { name: name, label: Ad, widget: string, required: false }
+              - { name: text, label: Təsvir, widget: string }
+              - { name: photo, label: Foto, widget: image, required: false }
+
+      - name: site
+        label: Əlaqə və ümumi
+        file: src/content/settings/site.json
+        fields:
+          - { name: name, label: Ad, widget: string }
+          - { name: url, label: Saytın ünvanı, widget: string }
+          - { name: email, label: E-poçt, widget: string }
+          - { name: phone, label: Telefon, widget: string }
+          - { name: whatsapp, label: 'WhatsApp nömrəsi (yalnız rəqəmlər, 994...)', widget: string }
+          - { name: address, label: Ünvan, widget: string }
+          - { name: hours, label: İş saatları, widget: string }
+          - { name: catalogue_pdf, label: 'PDF kataloq', widget: file, required: false }
+          - { name: share_image, label: Sosial şəbəkələr üçün paylaşım şəkli, widget: image }
+          - name: socials
+            label: Sosial şəbəkələr
+            widget: list
+            fields:
+              - { name: label, label: Ad, widget: string }
+              - { name: url, label: Link, widget: string }

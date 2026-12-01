@@ -1,0 +1,16 @@
+{
+  "slug": "bayram-cantasi",
+  "title": "Bayram çantası dəsti",
+  "summary": "Kanat tutacaqlı çanta, ev formalı qutu və stiker vərəqi.",
+  "description": "Böyük tirajlar üçün sadə və sürətli həll: brendin rəngində çanta, içində ev formalı pəncərəli qutu və brend personajlı stikerlər. Bütün elementlər eyni qrafik xətt üzərində qurulur.",
+  "occasions": ["yeni-il", "tedbir", "emekdaslar"],
+  "products": ["destler"],
+  "cover": "/uploads/kapital-bags.jpg",
+  "gallery": [
+    { "src": "/uploads/kapital-bags.jpg", "alt": "Qırmızı brendli çanta, ev formalı qutu və stikerlər, arxada atelye", "render": false }
+  ],
+  "includes": ["Kanat tutacaqlı çanta", "Ev formalı pəncərəli qutu", "Stiker vərəqi"],
+  "customization": ["Çantanın rəngi və çapı", "Qutunun içindəki şirniyyat", "Stiker personajları"],
+  "specs": { "size": null, "min_order": null, "lead_time": null },
+  "order": 5
+}

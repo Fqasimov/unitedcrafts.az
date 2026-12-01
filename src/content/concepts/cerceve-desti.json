@@ -1,0 +1,18 @@
+{
+  "slug": "cerceve-desti",
+  "title": "Əl boyalı çərçivə dəsti",
+  "summary": "Ağac çərçivə, yolka bəzəkləri və kökə qutusu bir qutuda.",
+  "description": "Mərkəzdə əl ilə boyanmış ağac çərçivə durur, içində brendin təbrik kartı. Çərçivə qutudan çıxandan sonra masada qalır, ona görə hədiyyənin ömrü bayramdan uzun olur. Yanında yolka bəzəkləri və brendli kökə qutusu.",
+  "occasions": ["yeni-il", "emekdaslar"],
+  "products": ["destler"],
+  "cover": "/uploads/meqa-open.jpg",
+  "gallery": [
+    { "src": "/uploads/meqa-open.jpg", "alt": "Ağ qutuda ağac çərçivə, yolka bəzəkləri və kökə qutusu", "render": false },
+    { "src": "/uploads/meqa-frame.jpg", "alt": "Əl ilə boyanmış zeytun budaqlı ağac çərçivə", "render": false },
+    { "src": "/uploads/meqa-closed.jpg", "alt": "Qızılı naxışlı tünd göy xarici qutu", "render": false }
+  ],
+  "includes": ["Əl boyalı ağac çərçivə", "Brendli təbrik kartı", "3 ədəd yolka bəzəyi", "Kökə qutusu", "Kağız yonqar dolğu"],
+  "customization": ["Çərçivədəki naxış və rənglər", "Təbrik kartının dizaynı", "Şirniyyatın növü", "Xarici qutunun çapı"],
+  "specs": { "size": null, "min_order": null, "lead_time": null },
+  "order": 3
+}

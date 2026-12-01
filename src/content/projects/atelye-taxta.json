@@ -1,0 +1,17 @@
+{
+  "slug": "atelye-taxta",
+  "client": "Atelye seriyası",
+  "consent": true,
+  "sector": "Öz istehsalımız",
+  "title": "Üz cizgili nimçə",
+  "occasion": "İl boyu",
+  "purpose": "Atelyenin öz məhsul xətti: korporativ dəstlərə əlavə və ya tək hədiyyə kimi işlənən taxta məmulat.",
+  "solution": "Bütöv palıd lövhədən CNC frezlə kəsilən, əl ilə cilalanan nimçə. Üz cizgiləri bölmələrə çevrilir: biri üzük, biri sırğa, biri zəncir üçün.",
+  "cover": "/uploads/wood-tray-hand.jpg",
+  "gallery": [
+    { "src": "/uploads/wood-tray-hand.jpg", "alt": "Palıd nimçənin üz cizgiləri, yaxın plan", "size": "wide" },
+    { "src": "/uploads/wood-tray-open.jpg", "alt": "Bölmələrdə zərgərlik əşyaları", "size": "wide" }
+  ],
+  "related_concept": "taxta-nimce",
+  "order": 5
+}

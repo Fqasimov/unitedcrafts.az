@@ -318,7 +318,7 @@ onMounted(async () => {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.shadowMap.enabled = true
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap
+  renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.toneMappingExposure = 1.05
   host.value.appendChild(renderer.domElement)
@@ -419,7 +419,7 @@ watch(
   min-height: 260px;
   background:
     radial-gradient(70% 60% at 50% 32%, rgba(255, 255, 255, 0.5), transparent 70%),
-    var(--bone-warm);
+    var(--surface-sunk);
   overflow: hidden;
 }
 .prev__canvas {
@@ -454,7 +454,7 @@ watch(
   padding: 6px 14px;
   border-radius: 100px;
   background: rgba(251, 249, 245, 0.82);
-  color: var(--forest-ink);
+  color: var(--ink);
   opacity: 0.75;
 }
 .prev__note {

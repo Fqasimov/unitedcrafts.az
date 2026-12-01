@@ -3,3 +3,7 @@ dist
 .DS_Store
 *.local
 .vite
+public/img
+src/generated
+intro/node_modules
+intro/out

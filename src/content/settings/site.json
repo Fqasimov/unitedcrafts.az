@@ -1,0 +1,16 @@
+{
+  "name": "The United Crafts",
+  "url": "https://unitedcrafts.az",
+  "email": "salam@unitedcrafts.az",
+  "phone": "+994 50 000 00 00",
+  "whatsapp": "994500000000",
+  "address": "Bakı, Azərbaycan",
+  "hours": "B.e.–Cümə, 10:00–19:00",
+  "catalogue_pdf": "",
+  "share_image": "/uploads/azparking-open.jpg",
+  "socials": [
+    { "label": "Instagram", "url": "https://instagram.com/theunitedcrafts" },
+    { "label": "Facebook", "url": "https://facebook.com/theunitedcrafts" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/company/theunitedcrafts" }
+  ]
+}

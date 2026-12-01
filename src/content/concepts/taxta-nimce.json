@@ -1,0 +1,17 @@
+{
+  "slug": "taxta-nimce",
+  "title": "Taxta zərgərlik nimçəsi",
+  "summary": "Palıddan frezlənmiş nimçə, üz cizgiləri bölmələrə çevrilir.",
+  "description": "Nimçə bütöv palıd lövhədən frezlənir. Üz cizgiləri dekor deyil: hər biri üzük, sırğa və zəncir üçün ayrıca bölmədir. Masada qalan, hər gün işlənən hədiyyə.",
+  "occasions": ["8-mart", "yubiley", "emekdaslar"],
+  "products": ["masaustu"],
+  "cover": "/uploads/wood-tray-hand.jpg",
+  "gallery": [
+    { "src": "/uploads/wood-tray-hand.jpg", "alt": "Əl palıd nimçənin üz formalı cizgilərinə toxunur", "render": false },
+    { "src": "/uploads/wood-tray-open.jpg", "alt": "Nimçənin bölmələrində üzüklər, sırğalar və broş", "render": false }
+  ],
+  "includes": ["Palıd nimçə", "Təbii yağ örtüyü", "Hədiyyə qutusu"],
+  "customization": ["Ağac növü", "Loqonun lazerlə həkki", "Bölmələrin forması", "Qutu və kart"],
+  "specs": { "size": null, "min_order": null, "lead_time": null },
+  "order": 4
+}

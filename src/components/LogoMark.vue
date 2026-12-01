@@ -54,6 +54,6 @@ defineProps({
   overflow: visible;
 }
 .mark__estd text {
-  font-family: var(--body);
+  font-family: var(--font);
 }
 </style>

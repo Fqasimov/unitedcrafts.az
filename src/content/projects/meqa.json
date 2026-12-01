@@ -1,0 +1,18 @@
+{
+  "slug": "meqa",
+  "client": "Meqa Sığorta · Meqa Həyat",
+  "consent": true,
+  "sector": "Sığorta",
+  "title": "Masada qalan çərçivə",
+  "occasion": "Yeni il 2026",
+  "purpose": "İki qardaş brend üçün bir hədiyyə: bayramdan sonra da istifadə olunan, əl işi hiss olunan dəst.",
+  "solution": "Mərkəzdə əl ilə boyanmış ağac çərçivə, içində hər iki brendin loqosu ilə 2026 təbrik kartı. Yanında yolka bəzəkləri və naxışlı qutuda kökələr. Xarici qutu tünd göy, qızılı xətlə çəkilmiş şam budaqları və zənglərlə.",
+  "cover": "/uploads/meqa-open.jpg",
+  "gallery": [
+    { "src": "/uploads/meqa-open.jpg", "alt": "Açıq qutu: çərçivə, bəzəklər və kökə qutusu", "size": "tall" },
+    { "src": "/uploads/meqa-frame.jpg", "alt": "Zeytun budaqları ilə əl ilə boyanmış çərçivə", "size": "tall" },
+    { "src": "/uploads/meqa-closed.jpg", "alt": "Qızılı şam budaqlı tünd göy xarici qutu", "size": "wide" }
+  ],
+  "related_concept": "cerceve-desti",
+  "order": 3
+}

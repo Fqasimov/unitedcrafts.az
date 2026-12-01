@@ -4,17 +4,21 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "images": "node scripts/images.mjs",
+    "predev": "node scripts/images.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "prebuild": "node scripts/images.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
-    "lenis": "^1.1.18",
     "three": "^0.186.1",
-    "vue": "^3.5.13"
+    "vue": "^3.5.13",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.1",
+    "sharp": "^0.35.6",
     "vite": "^6.0.7"
   }
 }
